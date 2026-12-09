@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Palatzo — Contact Us</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#FFF8F0}
+header{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:16px 6%;box-shadow:0 4px 20px rgba(0,0,0,.06);position:sticky;top:0;z-index:99}
+.logo{font-family:'Playfair Display',serif;font-size:28px;font-weight:900}.logo span{color:#C1272D}
+nav{display:flex;gap:24px} nav a{text-decoration:none;color:#222;font-size:14px} nav a.active{color:#C1272D;font-weight:700}
+.btn{background:#C1272D;color:#fff;padding:8px 18px;border-radius:999px;border:none;font-weight:500;cursor:pointer;text-decoration:none}
+.btn-green{background:#1A7A4C}
+.wrap{padding:36px 6%;display:grid;grid-template-columns:1fr 1.1fr;gap:24px;align-items:start}
+h1{font-family:'Playfair Display',serif;font-size:42px;line-height:1.1}
+h1 em{color:#C1272D;font-style:normal}
+.sub{color:#777;margin:12px 0 20px;line-height:1.6}
+.card{background:#fff;border-radius:20px;padding:22px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.info-item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid #eee;align-items:center}
+.info-item:last-child{border:none}
+.icon{width:48px;height:48px;background:#FFE9E9;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.info-item b{font-size:14px}
+.info-item p{font-size:13px;color:#777}
+input,select,textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #ddd;outline:none;margin-top:12px;font-size:14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hours{background:#120808;color:#fff;border-radius:20px;padding:22px;margin-top:20px}
+.hours h3{color:#E8A33D}
+.hours p{font-size:13px;color:#ccc;line-height:1.8;margin-top:8px}
+.map{height:180px;border-radius:16px;background:url('https://images.unsplash.com/photo-1524661135-423995f22d0b?w=800') center/cover;margin-top:16px;display:flex;align-items:end;padding:14px}
+.map span{background:#fff;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:700}
+.success{display:none;background:#DFF5E6;color:#1A7A4C;padding:12px;border-radius:12px;margin-top:12px;font-size:14px;font-weight:600}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}nav{display:none}.row{grid-template-columns:1fr}}
+footer{background:#0f0a0a;color:#ccc;padding:40px 6%;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:20px}
+footer h4{color:#fff;margin-bottom:12px}
+footer p,footer li{font-size:13px;line-height:1.8;list-style:none}
+@media(max-width:900px){.hero,.why,footer{grid-template-columns:1fr}.hero h1{font-size:44px}.grid{grid-template-columns:repeat(2,1fr)}nav{display:none}.hero-img img{height:360px}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo" style="line-height: 0.8;">
+    PALA<span>TZO</span>
+    <p style="text-align: right; font-size: 12px; font-weight: bold;"><span>REST</span>AURANT</p>
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="product.html">Products</a>
+    <a href="shop.html">Cart</a>
+    <a href="contact.html" class="active">Contact</a>
+  </nav>
+  <a class="btn" href="shop.html">🛒 Order Now</a>
+</header>
+
+<div class="wrap">
+  <div>
+    <p style="color:#C1272D;font-weight:700;font-size:13px">CONTACT US • WE DEY HERE</p>
+    <h1>Talk To Us,<br><em>We Dey Listen.</em></h1>
+    <p class="sub">Question about order? Want to book table? Want Palatzo for your party? Message us, we go reply in less than 10 mins.</p>
+
+    <div class="card">
+      <div class="info-item"><div class="icon">📍</div><div><b>Our Restaurant</b><p>12 Admiralty Way, Lekki Phase 1, Lagos</p></div></div>
+      <div class="info-item"><div class="icon">📞</div><div><b>Call / WhatsApp</b><p>0812 345 6789 • 0903 456 7890</p></div></div>
+      <div class="info-item"><div class="icon">✉️</div><div><b>Email Us</b><p>hello@palatzo.ng • orders@palatzo.ng</p></div></div>
+      <div class="info-item"><div class="icon">🛵</div><div><b>Delivery Areas</b><p>Lekki, VI, Ikoyi, Ajah, Abuja & PH</p></div></div>
+    </div>
+
+    <div class="hours">
+      <h3>⏰ Opening Hours</h3>
+      <p>Mon - Fri: 9:00am - 11:00pm<br>Sat - Sun: 10:00am - 12:00am<br><br>Kitchen closes 30 mins before closing time.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="font-family:'Playfair Display',serif;font-size:26px">Send Us A Message</h2>
+    <p style="font-size:13px;color:#888;margin-top:6px">Fill this form, e go go straight to our WhatsApp.</p>
+    <div class="row">
+      <input id="fName" placeholder="Your Name *">
+      <input id="fPhone" placeholder="Phone Number *">
+    </div>
+    <input id="fEmail" placeholder="Email (optional)">
+    <select id="fSubject">
+      <option>Order / Delivery Issue</option>
+      <option>Book A Table</option>
+      <option>Catering / Party Booking</option>
+      <option>Complaint / Feedback</option>
+      <option>Other</option>
+    </select>
+    <textarea id="fMsg" rows="4" placeholder="Write your message here..."></textarea>
+    <div id="success" class="success">✅ Message ready! E go open WhatsApp, just press Send.</div>
+    <button class="btn btn-green" style="width:100%;margin-top:14px;padding:15px" onclick="sendMsg()">Send Message on WhatsApp →</button>
+    <button class="btn" style="width:100%;margin-top:10px;background:#120808" onclick="callUs()">📞 Call Palatzo Now</button>
+    <div class="map"><span>📍 Palatzo — Lekki, Lagos • Open Now</span></div>
+  </div>
+</div>
+
+<footer id="contact">
+  <div><div class="logo" style="color:#fff">PALA<span>TZO</span></div><p>Palace taste, family price. Open daily 9am - 11pm.</p><p>📍 12 Admiralty Way, Lekki, Lagos<br>📞  070 3985 1413<br>✉️ hello@palatzo.ng</p></div>
+  <div><h4>Quick Links</h4><ul><li>Home</li><li>Products</li><li>Shop Now</li><li>Track Order</li></ul></div>
+  <div><h4>Categories</h4><ul><li>Pizza</li><li>Pasta</li><li>Naija Dishes</li><li>Grill & BBQ</li></ul></div>
+  <div><h4>Opening Hours</h4><p>Mon - Fri: 9am - 11pm<br>Sat - Sun: 10am - 12am<br><br>© 2026 Palatzo Foods</p></div>
+</footer>
+
+
+<script>
+function sendMsg(){
+  let name=document.getElementById('fName').value || 'Customer';
+  let phone=document.getElementById('fPhone').value || '-';
+  let subject=document.getElementById('fSubject').value;
+  let msg=document.getElementById('fMsg').value || 'Hello Palatzo';
+  if(!document.getElementById('fName').value || !document.getElementById('fPhone').value){ alert('Abeg put your Name and Phone first 🙏'); return; }
+  document.getElementById('success').style.display='block';
+  let text = `Hello Palatzo! 👋\nName: ${name}\nPhone: ${phone}\nSubject: ${subject}\nMessage: ${msg}`;
+  window.open('https://wa.me/2347039851413?text='+encodeURIComponent(text),'_blank');
+}
+function callUs(){ window.location.href='tel:+2348123456789'; }
+</script>
+</body>
+</html>

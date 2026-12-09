@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Palatzo — Taste Like Royalty</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+:root{--red:#C1272D;--dark:#120808;--cream:#FFF8F0;--gold:#E8A33D;--green:#1A7A4C}
+body{background:var(--cream);color:var(--dark)}
+a{text-decoration:none;color:inherit}
+header{position:sticky;top:0;z-index:100;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:16px 6%;box-shadow:0 4px 20px rgba(0,0,0,.06)}
+.logo{font-family:'Playfair Display',serif;font-size:30px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--red)}
+nav{display:flex;gap:28px;font-size:14px}
+nav a.active{font-weight:600; color:var(--red)}
+.btn{background:var(--red);color:#fff;padding:8px 18px;border-radius:999px;font-weight:500;border:none;cursor:pointer}
+.btn-gold{background:var(--gold);color:#111}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;padding:40px 6% 60px;align-items:center}
+.hero h1{font-family:'Playfair Display',serif;font-size:64px;line-height:.95}
+.hero h1 em{color:var(--red);font-style:normal}
+.hero p{margin:18px 0 24px;color:#666;line-height:1.7;max-width:520px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.stats{display:flex;gap:30px;margin-top:28px}
+.stats b{font-size:22px;display:block}
+.stats span{font-size:12px;color:#888}
+.hero-img{position:relative}
+.hero-img img{width:100%;height:520px;object-fit:cover;border-radius:28px}
+.float-card{position:absolute;left:-18px;bottom:24px;background:#fff;padding:14px 16px;border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.15);display:flex;gap:12px;align-items:center}
+.float-card img{width:52px;height:52px;border-radius:12px;object-fit:cover}
+.badge{position:absolute;top:18px;right:18px;background:var(--gold);padding:8px 14px;border-radius:999px;font-weight:700;font-size:13px}
+.section{padding:50px 6%}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:24px}
+.section-head h2{font-family:'Playfair Display',serif;font-size:36px}
+.section-head p{color:#777}
+.cats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.cats button{padding:10px 18px;border-radius:999px;border:1px solid #ddd;background:#fff;cursor:pointer}
+.cats button.active{background:var(--dark);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.card img{width:100%;height:190px;object-fit:cover}
+.card-body{padding:16px}
+.card-body h3{font-size:16px}
+.card-body p{font-size:13px;color:#888;margin:6px 0 12px;line-height:1.5}
+.price-row{display:flex;justify-content:space-between;align-items:center}
+.price{font-weight:700;font-size:18px}
+.price s{color:#aaa;font-size:13px;font-weight:400}
+.add{width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;border:none;font-size:20px;cursor:pointer}
+.why{background:var(--dark);color:#fff;border-radius:28px;margin:10px 6%;padding:44px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.why h2{font-family:'Playfair Display',serif;font-size:38px;line-height:1.1}
+.why p{color:#ccc;margin:14px 0;line-height:1.7}
+.why-list{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.why-list div{background:#221414;padding:18px;border-radius:16px}
+.why-list b{color:var(--gold)}
+.shop{background:#fff;border-radius:28px;margin:30px 6%;padding:36px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border:2px dashed var(--gold)}
+footer{background:#0f0a0a;color:#ccc;padding:40px 6%;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:20px}
+footer h4{color:#fff;margin-bottom:12px}
+footer p,footer li{font-size:13px;line-height:1.8;list-style:none}
+@media(max-width:900px){.hero,.why,footer{grid-template-columns:1fr}.hero h1{font-size:44px}.grid{grid-template-columns:repeat(2,1fr)}nav{display:none}.hero-img img{height:360px}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo" style="line-height: 0.8;">
+    PALA<span>TZO</span>
+    <p style="text-align: right; font-size: 12px; font-weight: bold;"><span>REST</span>AURANT</p>
+  </div>
+  <nav>
+    <a href="#home" class="active">Home</a>
+    <a href="product.html">Menu</a>
+    <a href="shop.html">Cart</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div style="display:flex;gap:10px;align-items:center">
+    <span>🛒 Cart (2)</span>
+    <a class="btn" href="shop.html">🛒 Order Now</a>
+  </div>
+</header>
+
+<!-- HOME -->
+<section class="hero" id="home">
+  <div>
+    <span style="background:#FFE9E9;color:#C1272D;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700">★ 4.9 RATED • LAGOS • ABUJA • PH</span>
+    <h1>Taste Like<br><em>Royalty.</em><br>Eat Like Family.</h1>
+    <p>Palatzo is where Italian palace flavour meets Naija street soul. Fresh pasta, wood-fired pizza, smoky jollof, grilled chicken & shawarma — delivered hot in 30 mins.</p>
+    <div class="hero-btns">
+      <a href="product.html" class="btn" style="font-size: 14px;">Explore Menu →</a>
+      <a class="btn btn-gold" href="shop.html" style="font-size: 14px;"> 🛒 Shop Now </a> 
+    </div>
+    <div class="stats">
+      <div><b>12k+</b><span>Happy Customers</span></div>
+      <div><b>120+</b><span>Dishes Daily</span></div>
+      <div><b>30 min</b><span>Fast Delivery</span></div>
+    </div>
+  </div>
+  <div class="hero-img">
+    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=900" alt="Palatzo Pizza">
+    <span class="badge">🔥 20% OFF TODAY</span>
+    <div class="float-card">
+      <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=200" alt="Pasta">
+      <div><b>Palatzo Special Pasta</b><br><span style="color:#888;font-size:13px">₦8,500 • ★★★★★ (312)</span></div>
+      <b style="color:#C1272D">₦8,500</b>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section" id="product">
+  <div class="section-head">
+    <div><p style="color:#C1272D;font-weight:700">OUR MENU</p><h2>Products / Best Sellers</h2></div>
+    <p>Freshly made every day • Halal options available</p>
+  </div>
+  <div class="cats">
+    <button class="active">All</button><button>Pizza</button><button>Pasta</button><button>Naija</button><button>Grill</button><button>Drinks</button>
+  </div>
+  <div class="grid">
+    <div class="card"><img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600"><div class="card-body"><h3>Palatzo Royal Pizza 🍕</h3><p>Double cheese, chicken, beef, sweet pepper, special sauce.</p><div class="price-row"><span class="price">₦12,500 <s>₦15,000</s></span><button class="add" onclick="addToCart('Royal Pizza')">+</button></div></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=600"><div class="card-body"><h3>Creamy Alfredo Pasta</h3><p>Cream, parmesan, grilled chicken, mushrooms.</p><div class="price-row"><span class="price">₦8,500</span><button class="add" onclick="addToCart('Alfredo Pasta')">+</button></div></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=600"><div class="card-body"><h3>Smoky Party Jollof + Turkey</h3><p>Party jollof, fried plantain, turkey, pepper sauce.</p><div class="price-row"><span class="price">₦7,000</span><button class="add" onclick="addToCart('Jollof')">+</button></div></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=600"><div class="card-body"><h3>Chicken Shawarma Wrap</h3><p>Grilled chicken, cabbage, mayo, spicy sauce.</p><div class="price-row"><span class="price">₦5,500</span><button class="add" onclick="addToCart('Shawarma')">+</button></div></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600"><div class="card-body"><h3>BBQ Grilled Chicken (Full)</h3><p>Charcoal grilled, smoky BBQ glaze, chips.</p><div class="price-row"><span class="price">₦11,000</span><button class="add" onclick="addToCart('BBQ Chicken')">+</button></div></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?w=600"><div class="card-body"><h3>Seafood Fried Rice</h3><p>Shrimps, crayfish, veggies, fried rice special.</p><div class="price-row"><span class="price">₦9,500</span><button class="add" onclick="addToCart('Fried Rice')">+</button></div></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600"><div class="card-body"><h3>Palatzo Smash Burger 🍔</h3><p>Double beef, cheese, crispy onions, secret sauce.</p><div class="price-row"><span class="price">₦7,800</span><button class="add" onclick="addToCart('Burger')">+</button></div></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=600"><div class="card-body"><h3>Fresh Chapman + Zobo</h3><p>Chilled Chapman, zobo, orange, cucumber.</p><div class="price-row"><span class="price">₦3,500</span><button class="add" onclick="addToCart('Chapman')">+</button></div></div></div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="about">
+  <div>
+    <p style="color:#E8A33D;font-weight:700">WHY PALATZO?</p>
+    <h2>Not Just Food.<br>A Palace Experience.</h2>
+    <p>From our kitchen to your door in 30 minutes. Every plate is cooked fresh, plated like royalty, and priced for everybody.</p>
+    <button class="btn btn-gold">Book A Table</button>
+  </div>
+  <div class="why-list">
+    <div><b>⚡ 30 Min Delivery</b><p style="font-size:13px;color:#ccc;margin-top:6px">Fast riders in Lagos, Abuja & PH.</p></div>
+    <div><b>👨‍🍳 Master Chefs</b><p style="font-size:13px;color:#ccc;margin-top:6px">Italian + Naija trained chefs.</p></div>
+    <div><b>🥬 Always Fresh</b><p style="font-size:13px;color:#ccc;margin-top:6px">Market fresh ingredients daily.</p></div>
+    <div><b>💳 Pay Anyhow</b><p style="font-size:13px;color:#ccc;margin-top:6px">Transfer, Card, Cash on Delivery.</p></div>
+  </div>
+</section>
+
+<!-- SHOP NOW -->
+<section class="shop" id="shop">
+  <div>
+    <h2 style="font-family:'Playfair Display',serif;font-size:30px">Shop Now — Hungry? Order in 2 mins.</h2>
+    <p style="color:#666;margin-top:6px">Pick your meal, add to cart, checkout. Free delivery on orders above ₦20,000.</p>
+    <p id="cartMsg" style="margin-top:10px;font-weight:600;color:#1A7A4C">🛒 Cart: 2 items — ₦18,000</p>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <input id="nameInput" placeholder="Your Name" style="padding:13px 16px;border-radius:999px;border:1px solid #ddd;outline:none">
+    <input id="phoneInput" placeholder="Phone / Address" style="padding:13px 16px;border-radius:999px;border:1px solid #ddd;outline:none">
+    <button class="btn" onclick="checkout()">Checkout on WhatsApp →</button>
+  </div>
+</section>
+
+<footer id="contact">
+  <div><div class="logo" style="color:#fff">PALA<span>TZO</span></div><p>Palace taste, family price. Open daily 9am - 11pm.</p><p>📍 12 Admiralty Way, Lekki, Lagos<br>📞  070 3985 1413<br>✉️ hello@palatzo.ng</p></div>
+  <div><h4>Quick Links</h4><ul><li>Home</li><li>Products</li><li>Shop Now</li><li>Track Order</li></ul></div>
+  <div><h4>Categories</h4><ul><li>Pizza</li><li>Pasta</li><li>Naija Dishes</li><li>Grill & BBQ</li></ul></div>
+  <div><h4>Opening Hours</h4><p>Mon - Fri: 9am - 11pm<br>Sat - Sun: 10am - 12am<br><br>© 2026 Palatzo Foods</p></div>
+</footer>
+
+<script>
+let cartCount=2, total=18000;
+function addToCart(item){
+  cartCount++; total+=5000;
+  document.getElementById('cartMsg').innerText = '🛒 Cart: '+cartCount+' items — ₦'+total.toLocaleString()+' • Added: '+item;
+  alert(item + ' added to cart!');
+}
+function checkout(){
+  let name=document.getElementById('nameInput').value || 'Customer';
+  alert('Thanks '+name+'! Your Palatzo order is confirmed. Rider go call you soon.');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Palatzo — Products</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#FFF8F0}
+header{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:16px 6%;box-shadow:0 4px 20px rgba(0,0,0,.06);position:sticky;top:0;z-index:99}
+.logo{font-family:'Playfair Display',serif;font-size:28px;font-weight:900}.logo span{color:#C1272D}
+nav{display:flex;gap:24px;font-size:14px} nav a{text-decoration:none;color:#222} nav a.active{color:#C1272D;font-weight:700}
+.btn{background:#C1272D;color:#fff;padding:7px 19px;border-radius:999px;border:none;font-weight:500;cursor:pointer;text-decoration:none;display:inline-block;font-size:14px}
+.wrap{padding:34px 6%}
+.wrap h1{font-family:'Playfair Display',serif;font-size:42px}
+.wrap p{color:#777;margin:8px 0 18px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 20px}
+.filters button{padding:10px 18px;border-radius:999px;border:1px solid #ddd;background:#fff;cursor:pointer}
+.filters button.active{background:#120808;color:#fff}
+.search{width:100%;max-width:420px;padding:13px 16px;border-radius:999px;border:1px solid #ddd;outline:none;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.card img{width:100%;height:180px;object-fit:cover}
+.body{padding:15px}.body h3{font-size:15px}.body small{color:#888}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.price{font-weight:700;font-size:17px}
+.add{width:38px;height:38px;border-radius:50%;background:#C1272D;color:#fff;border:none;font-size:20px;cursor:pointer}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#120808;color:#fff;padding:12px 20px;border-radius:999px;display:none;z-index:999}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}nav{display:none}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+footer{background:#0f0a0a;color:#ccc;padding:40px 6%;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:20px}
+footer h4{color:#fff;margin-bottom:12px}
+footer p,footer li{font-size:13px;line-height:1.8;list-style:none}
+@media(max-width:900px){.hero,.why,footer{grid-template-columns:1fr}.hero h1{font-size:44px}.grid{grid-template-columns:repeat(2,1fr)}nav{display:none}.hero-img img{height:360px}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+   <div class="logo" style="line-height: 0.8;">
+    PALA<span>TZO</span>
+    <p style="text-align: right; font-size: 12px; font-weight: bold;"><span>REST</span>AURANT</p>
+  </div>
+  <nav><a href="index.html">Home</a><a href="products.html" class="active">Menu</a><a href="shop.html">Cart</a><a href="contact.html">Contact</a></nav>
+  <a class="btn" href="shop.html">🛒 Cart (<span id="cartCount">0</span>) • View Shop</a>
+</header>
+<div class="wrap">
+  <h1>Our Products</h1>
+  <p>Fresh • Hot • Palace Taste — filter by category or search.</p>
+  <input class="search" id="search" placeholder="Search pizza, jollof, shawarma..." oninput="render()">
+  <div class="filters" id="filters">
+    <button class="active" onclick="setCat('All',this)">All</button>
+    <button onclick="setCat('Pizza',this)">Pizza</button>
+    <button onclick="setCat('Pasta',this)">Pasta</button>
+    <button onclick="setCat('Naija',this)">Naija</button>
+    <button onclick="setCat('Grill',this)">Grill</button>
+    <button onclick="setCat('Drinks',this)">Drinks</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<footer id="contact">
+  <div><div class="logo" style="color:#fff">PALA<span>TZO</span></div><p>Palace taste, family price. Open daily 9am - 11pm.</p><p>📍 12 Admiralty Way, Lekki, Lagos<br>📞  070 3985 1413 <br>✉️ hello@palatzo.ng</p></div>
+  <div><h4>Quick Links</h4><ul><li>Home</li><li>Products</li><li>Shop Now</li><li>Track Order</li></ul></div>
+  <div><h4>Categories</h4><ul><li>Pizza</li><li>Pasta</li><li>Naija Dishes</li><li>Grill & BBQ</li></ul></div>
+  <div><h4>Opening Hours</h4><p>Mon - Fri: 9am - 11pm<br>Sat - Sun: 10am - 12am<br><br>© 2026 Palatzo Foods</p></div>
+</footer>
+
+<script>
+const products=[
+{id:1,name:"Palatzo Royal Pizza",cat:"Pizza",price:12500,old:15000,img:"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600",desc:"Double cheese, chicken, beef, special sauce"},
+{id:2,name:"Creamy Alfredo Pasta",cat:"Pasta",price:8500,img:"https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=600",desc:"Cream, parmesan, grilled chicken"},
+{id:3,name:"Smoky Party Jollof + Turkey",cat:"Naija",price:7000,img:"https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=600",desc:"Party jollof, plantain, turkey"},
+{id:4,name:"Chicken Shawarma Wrap",cat:"Grill",price:5500,img:"https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=600",desc:"Grilled chicken, cabbage, spicy sauce"},
+{id:5,name:"BBQ Grilled Chicken (Full)",cat:"Grill",price:11000,img:"https://images.unsplash.com/photo-1544025162-d76694265947?w=600",desc:"Charcoal grilled, BBQ glaze, chips"},
+{id:6,name:"Seafood Fried Rice",cat:"Naija",price:9500,img:"https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?w=600",desc:"Shrimps, crayfish, veggies"},
+{id:7,name:"Palatzo Smash Burger",cat:"Grill",price:7800,img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600",desc:"Double beef, cheese, secret sauce"},
+{id:8,name:"Fresh Chapman + Zobo",cat:"Drinks",price:3500,img:"https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=600",desc:"Chilled Chapman, zobo, orange"},
+];
+let cat='All';
+function getCart(){return JSON.parse(localStorage.getItem('palatzo_cart')||'[]')}
+function saveCart(c){localStorage.setItem('palatzo_cart',JSON.stringify(c)); updateCount()}
+function updateCount(){let c=getCart(); document.getElementById('cartCount').innerText=c.reduce((a,b)=>a+b.qty,0)}
+function setCat(v,btn){cat=v; document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); render()}
+function render(){
+  let q=document.getElementById('search').value.toLowerCase();
+  let list=products.filter(p=>(cat==='All'||p.cat===cat) && p.name.toLowerCase().includes(q));
+  document.getElementById('grid').innerHTML=list.map(p=>`
+  <div class="card"><img src="${p.img}"><div class="body"><h3>${p.name}</h3><small>${p.cat} • ${p.desc}</small><div class="row"><span class="price">₦${p.price.toLocaleString()} ${p.old?`<s style="color:#aaa;font-size:12px">₦${p.old.toLocaleString()}</s>`:''}</span><button class="add" onclick="add(${p.id})">+</button></div></div></div>`).join('') || '<p>No product found.</p>';
+}
+function add(id){
+  let c=getCart(); let p=products.find(x=>x.id===id);
+  let f=c.find(x=>x.id===id); if(f) f.qty++; else c.push({id:p.id,name:p.name,price:p.price,img:p.img,qty:1});
+  saveCart(c); let t=document.getElementById('toast'); t.innerText='✅ '+p.name+' added to cart'; t.style.display='block'; setTimeout(()=>t.style.display='none',1800);
+}
+updateCount(); render();
+</script>
+</body>
+</html>
